@@ -1,4 +1,4 @@
-~~~c
+
 int reverse_assemble (row_of_memory* memory)
 {
   /* if you use binary constants, they should be proceeded by a 0b as in 0b011 for decimal 3 */
@@ -27,4 +27,3 @@ int reverse_assemble (row_of_memory* memory)
 }
 <img width="966" height="126" alt="image" src="https://github.com/user-attachments/assets/eecb66be-2c89-49a1-bc56-88632794469e" />
 
-~~~
