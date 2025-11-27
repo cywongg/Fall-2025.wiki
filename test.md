@@ -1,0 +1,1 @@
+[Yale Patt, Sanjay Patel - Introduction to Computing Systems_ From Bits & Gates to C_C++ & Beyond (2019, McGraw-Hill Education) - libgen.li (1).pdf](https://github.com/user-attachments/files/23781475/Yale.Patt.Sanjay.Patel.-.Introduction.to.Computing.Systems_.From.Bits.Gates.to.C_C%2B%2B.Beyond.2019.McGraw-Hill.Education.-.libgen.li.1.pdf)
