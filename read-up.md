@@ -1,4 +1,5 @@
 - segmentation fault explained in more detail
+~~~markdown
 # Segmentation Fault: Complete Guide with Hands-On Tips
 
 Let me break this down in a way that really clicks, with **practical advice you can use right now**.
@@ -261,3 +262,19 @@ Think of segmentation faults as the OS being a strict bouncer:
 - The bouncer (OS) immediately kicks you out (terminates your program)
 
 **Bottom line**: Segmentation faults mean "you tried to access memory you shouldn't." Usually it's because you followed a NULL or garbage pointer, accessed past array bounds, or used memory after freeing it. Follow the checklist above, and you'll avoid 95% of seg faults!
+
+Close, but not quite! Since it's unsigned, the range is:
+
+0 to 2^16 - 1 (which is 0 to 65,535)
+
+Here's why:
+
+short unsigned int (or unsigned short) is 16 bits
+With 16 bits, you can represent 2^16 = 65,536 different values
+Since it's unsigned (no negative numbers), all 16 bits are used for the magnitude
+Range: 0 to 65,535
+If it were signed (just short int), then you'd use one bit for the sign, giving you:
+
+Range: -32,768 to 32,767 (which is -2^15 to 2^15 - 1)
+The key point: unsigned means you get the full 2^16 range starting from 0, not 2^15. You were thinking of the signed case where one bit is reserved for the sign!
+~~~
