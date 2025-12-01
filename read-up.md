@@ -277,4 +277,365 @@ If it were signed (just short int), then you'd use one bit for the sign, giving 
 
 Range: -32,768 to 32,767 (which is -2^15 to 2^15 - 1)
 The key point: unsigned means you get the full 2^16 range starting from 0, not 2^15. You were thinking of the signed case where one bit is reserved for the sign!
+
+
+
+I'll create some practice problems to help you master pointer concepts in C. These build on the multi-level pointer manipulation shown in your example.
+
+## Pointer Practice Problems
+
+**Problem 1: Basic Pointer Arithmetic**
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 10, y = 20;
+    int *p1, *p2;
+    
+    p1 = &x;
+    p2 = &y;
+    *p1 = *p1 + *p2;
+    p1 = p2;
+    (*p1)++;
+    
+    printf("x = %d, y = %d\n", x, y);
+    return 0;
+}
+```
+What will this print?
+
+---
+
+**Problem 2: Double Pointer Chain**
+```c
+#include <stdio.h>
+
+int main() {
+    int num = 5;
+    int *ptr1;
+    int **ptr2;
+    
+    ptr1 = &num;
+    ptr2 = &ptr1;
+    
+    **ptr2 = 15;
+    *ptr1 = *ptr1 * 2;
+    num += 10;
+    
+    printf("num = %d\n", num);
+    return 0;
+}
+```
+What is the final value of `num`?
+
+---
+
+**Problem 3: Pointer Swap Confusion**
+```c
+#include <stdio.h>
+
+int main() {
+    int a = 100, b = 200;
+    int *p = &a;
+    int *q = &b;
+    int **r = &p;
+    
+    *r = q;
+    **r = 300;
+    a = 150;
+    
+    printf("a = %d, b = %d\n", a, b);
+    return 0;
+}
+```
+What will be printed?
+
+---
+
+**Problem 4: Triple Pointer Challenge**
+```c
+#include <stdio.h>
+
+int main() {
+    int value = 7;
+    int *p1;
+    int **p2;
+    int ***p3;
+    
+    p1 = &value;
+    p2 = &p1;
+    p3 = &p2;
+    
+    ***p3 = 14;
+    **p2 = **p2 + 6;
+    *p1++;
+    
+    printf("value = %d\n", value);
+    return 0;
+}
+```
+What is the final value?
+
+---
+
+**Problem 5: Pointer Increment vs Value Increment**
+```c
+#include <stdio.h>
+
+int main() {
+    int arr[3] = {10, 20, 30};
+    int *ptr = arr;
+    int **dptr = &ptr;
+    
+    (*ptr)++;
+    ptr++;
+    (*ptr) += 5;
+    *dptr = arr;
+    **dptr = **dptr * 2;
+    
+    printf("%d %d %d\n", arr[0], arr[1], arr[2]);
+    return 0;
+}
+```
+What will the array contain?
+
+---
+
+**Problem 6: Complex Pointer Assignment**
+```c
+#include <stdio.h>
+
+int main() {
+    int x = 5, y = 10, z = 15;
+    int *p, *q;
+    int **r;
+    
+    p = &x;
+    q = &y;
+    r = &q;
+    
+    *p = *p + **r;
+    *r = &z;
+    **r = **r + *p;
+    q = &x;
+    (*q)++;
+    
+    printf("x = %d, y = %d, z = %d\n", x, y, z);
+    return 0;
+}
+```
+What are the final values of x, y, and z?
+
+---
+
+### Tips for Solving:
+- Draw memory diagrams showing addresses and values
+- Track each pointer assignment carefully
+- Remember: `*` dereferences, `&` gets the address
+- `ptr++` moves the pointer, `(*ptr)++` increments the value
+- Work through line by line
+
+Try solving these on paper first, then verify by compiling and running the code!
+
+# Solutions with Intuitive Explanations
+
+---
+
+## Problem 1: Basic Pointer Arithmetic
+
+**Answer:** `x = 30, y = 21`
+
+**Intuitive Explanation:**
+
+Let's track this step by step:
+
+```
+Initial state:
+x = 10, y = 20
+
+p1 = &x;        → p1 points to x
+p2 = &y;        → p2 points to y
+
+*p1 = *p1 + *p2;  → *p1 means "value at p1" which is x
+                  → x = x + y = 10 + 20 = 30
+                  → Now: x = 30, y = 20
+
+p1 = p2;        → p1 now points to y (same location as p2)
+
+(*p1)++;        → *p1 now refers to y, so y = y + 1
+                → Now: x = 30, y = 21
+```
+
+**Key Insight:** When you assign `p1 = p2`, you're making p1 point to the same location as p2. They're both pointing at y now, so modifying through p1 affects y.
+
+---
+
+## Problem 2: Double Pointer Chain
+
+**Answer:** `num = 40`
+
+**Intuitive Explanation:**
+
+Think of ptr2 as a "pointer to a pointer":
+
+```
+Initial state:
+num = 5
+
+ptr1 = &num;     → ptr1 points to num
+ptr2 = &ptr1;    → ptr2 points to ptr1
+
+**ptr2 = 15;     → **ptr2 means "follow ptr2 to ptr1, then follow ptr1 to num"
+                 → So we're setting num = 15
+                 → Now: num = 15
+
+*ptr1 = *ptr1 * 2;  → *ptr1 is num, so num = num * 2 = 15 * 2 = 30
+                    → Now: num = 30
+
+num += 10;       → num = num + 10 = 30 + 10 = 40
+```
+
+**Key Insight:** `**ptr2` is like saying "go through two levels of indirection." It's equivalent to directly accessing `num`.
+
+---
+
+## Problem 3: Pointer Swap Confusion
+
+**Answer:** `a = 150, b = 300`
+
+**Intuitive Explanation:**
+
+This one is tricky because we redirect what p points to:
+
+```
+Initial state:
+a = 100, b = 200
+
+p = &a;          → p points to a
+q = &b;          → q points to b
+r = &p;          → r points to p
+
+*r = q;          → *r is p, so we're doing p = q
+                 → Now p points to b (same as q)
+
+**r = 300;       → **r means "follow r to p, then follow p to its target"
+                 → p now points to b, so we're setting b = 300
+                 → Now: a = 100, b = 300
+
+a = 150;         → Just set a directly
+                 → Final: a = 150, b = 300
+```
+
+**Key Insight:** When we did `*r = q`, we changed where p points. Originally p→a, but now p→b. So `**r` affects b, not a!
+
+---
+
+## Problem 4: Triple Pointer Challenge
+
+**Answer:** `value = 21`
+
+**Intuitive Explanation:**
+
+Three levels of indirection - follow the chain:
+
+```
+Initial state:
+value = 7
+
+p1 = &value;     → p1 → value
+p2 = &p1;        → p2 → p1 → value
+p3 = &p2;        → p3 → p2 → p1 → value
+
+***p3 = 14;      → Follow 3 levels: p3→p2→p1→value
+                 → value = 14
+
+**p2 = **p2 + 6; → Follow 2 levels: p2→p1→value
+                 → value = value + 6 = 14 + 6 = 20
+
+*p1++;           → CAREFUL! This is (*p1)++, not *(p1++)
+                 → *p1 is value, so value = value + 1 = 20 + 1 = 21
+```
+
+**Key Insight:** `*p1++` increments the value at p1, not the pointer itself. Operator precedence matters!
+
+---
+
+## Problem 5: Pointer Increment vs Value Increment
+
+**Answer:** `22 25 30`
+
+**Intuitive Explanation:**
+
+Array and pointer manipulation combined:
+
+```
+Initial state:
+arr = [10, 20, 30]
+ptr points to arr[0]
+
+(*ptr)++;        → Increment value at ptr (arr[0])
+                 → arr[0] = 11
+                 → arr = [11, 20, 30]
+
+ptr++;           → Move ptr to next element (arr[1])
+
+(*ptr) += 5;     → Add 5 to value at ptr (arr[1])
+                 → arr[1] = 25
+                 → arr = [11, 25, 30]
+
+*dptr = arr;     → dptr points to ptr, so ptr = arr
+                 → ptr now points back to arr[0]
+
+**dptr = **dptr * 2;  → **dptr is the value at ptr (arr[0])
+                      → arr[0] = arr[0] * 2 = 11 * 2 = 22
+                      → arr = [22, 25, 30]
+```
+
+**Key Insight:** `(*ptr)++` changes the value, but `ptr++` moves the pointer to the next array element. The double pointer lets us reassign where ptr points.
+
+---
+
+## Problem 6: Complex Pointer Assignment
+
+**Answer:** `x = 16, y = 10, z = 30`
+
+**Intuitive Explanation:**
+
+Multiple redirections happening:
+
+```
+Initial state:
+x = 5, y = 10, z = 15
+
+p = &x;          → p → x
+q = &y;          → q → y
+r = &q;          → r → q → y
+
+*p = *p + **r;   → x = x + y = 5 + 10 = 15
+                 → Now: x = 15, y = 10, z = 15
+
+*r = &z;         → *r is q, so q = &z
+                 → Now q points to z (not y anymore!)
+
+**r = **r + *p;  → **r is z, *p is x
+                 → z = z + x = 15 + 15 = 30
+                 → Now: x = 15, y = 10, z = 30
+
+q = &x;          → q now points to x
+
+(*q)++;          → *q is x, so x = x + 1 = 16
+                 → Final: x = 16, y = 10, z = 30
+```
+
+**Key Insight:** When we did `*r = &z`, we changed what q points to. After that, q no longer points to y, so y remains unchanged at 10.
+
+---
+
+## General Tips for Understanding Pointers:
+
+1. **Draw boxes and arrows** - Visualize memory addresses and what points where
+2. **`*` vs `&`** - Star dereferences (gets value), ampersand gets address
+3. **Assignment matters** - `p = q` makes p point where q points; `*p = *q` copies the value
+4. **Parentheses matter** - `(*ptr)++` increments value; `*(ptr++)` increments pointer then dereferences
+5. **Multi-level pointers** - Each `*` follows one arrow in your diagram
 ~~~
