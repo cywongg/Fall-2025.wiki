@@ -1,5 +1,5 @@
 - segmentation fault explained in more detail
-~~~markdown
+
 # Segmentation Fault: Complete Guide with Hands-On Tips
 
 Let me break this down in a way that really clicks, with **practical advice you can use right now**.
@@ -826,4 +826,4 @@ It **only**:
 - ✓ Allows you to traverse to the next node
 
 **The list and the caller's pointer remain completely unchanged!** ✓
-~~~
+
